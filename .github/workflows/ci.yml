@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "S3-Integration-Bucket"]
+  pull_request:
+    branches: ["main", "S3-Integration-Bucket"]
+
+jobs:
+  lint-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run Ruff Lint
+        run: ruff check .
+
+      - name: Syntax Check (py_compile)
+        run: python -m compileall -q frappe_s3_integration
