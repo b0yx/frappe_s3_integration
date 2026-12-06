@@ -279,3 +279,14 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# File Storage Hooks
+# ------------------
+write_file = "frappe_s3_integration.s3_storage.file_hooks.upload_to_s3"
+delete_file_data_content = "frappe_s3_integration.s3_storage.file_hooks.delete_from_s3"
+
+scheduler_events = {
+	"hourly": [
+		"frappe_s3_integration.s3_storage.migration.scheduled_auto_migrate",
+	],
+}
+

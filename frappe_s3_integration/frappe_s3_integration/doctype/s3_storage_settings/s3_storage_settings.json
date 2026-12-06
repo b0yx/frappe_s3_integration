@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-06 05:04:34.041265",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_tab",
+  "enable_s3_storage",
+  "bucket_name",
+  "region",
+  "presigned_url_expiry",
+  "column_break_rrlr",
+  "access_key_id",
+  "secret_access_key",
+  "cdn__public_url",
+  "endpoint_url",
+  "path_organization_tab",
+  "root_folder",
+  "folder_path_template",
+  "path_preview",
+  "upload_rules_tab",
+  "upload_scope",
+  "doctype_list",
+  "column_break_rules",
+  "min_file_size_kb",
+  "allowed_extensions",
+  "ignored_extensions",
+  "safety_retention_tab",
+  "delete_from_s3_on_delete",
+  "fallback_to_local_on_error",
+  "delete_local_after_migration",
+  "auto_migrate_local_files",
+  "column_break_security",
+  "encryption_type",
+  "kms_key_id",
+  "private_file_disposition",
+  "enable_access_audit_log"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connection"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_s3_storage",
+   "fieldtype": "Check",
+   "label": "Enable S3 Storage"
+  },
+  {
+   "fieldname": "bucket_name",
+   "fieldtype": "Data",
+   "label": "Bucket Name"
+  },
+  {
+   "fieldname": "region",
+   "fieldtype": "Data",
+   "label": "Region"
+  },
+  {
+   "fieldname": "endpoint_url",
+   "fieldtype": "Data",
+   "label": "Endpoint URL"
+  },
+  {
+   "fieldname": "access_key_id",
+   "fieldtype": "Data",
+   "label": "Access Key ID"
+  },
+  {
+   "fieldname": "secret_access_key",
+   "fieldtype": "Password",
+   "label": "Secret Access Key"
+  },
+  {
+   "fieldname": "cdn__public_url",
+   "fieldtype": "Data",
+   "label": "CDN / Public URL"
+  },
+  {
+   "description": "(Seconds)",
+   "fieldname": "presigned_url_expiry",
+   "fieldtype": "Int",
+   "label": "Presigned URL Expiry"
+  },
+  {
+   "fieldname": "column_break_rrlr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "path_organization_tab",
+   "fieldtype": "Tab Break",
+   "label": "Path & Organization"
+  },
+  {
+   "description": "Optional top-level prefix in the bucket (e.g., erp-attachments)",
+   "fieldname": "root_folder",
+   "fieldtype": "Data",
+   "label": "Root Folder"
+  },
+  {
+   "default": "{year}/{month}/{day}/{filename}",
+   "description": "Supported placeholders: {year}, {month}, {day}, {doctype}, {site}, {hash}, {filename}",
+   "fieldname": "folder_path_template",
+   "fieldtype": "Data",
+   "label": "Folder Path Template"
+  },
+  {
+   "fieldname": "path_preview",
+   "fieldtype": "HTML",
+   "label": "Path Preview"
+  },
+  {
+   "fieldname": "upload_rules_tab",
+   "fieldtype": "Tab Break",
+   "label": "Upload Rules"
+  },
+  {
+   "default": "All DocTypes",
+   "fieldname": "upload_scope",
+   "fieldtype": "Select",
+   "label": "Upload Scope",
+   "options": "All DocTypes\nInclude Specific DocTypes\nExclude Specific DocTypes"
+  },
+  {
+   "depends_on": "eval:doc.upload_scope != 'All DocTypes'",
+   "description": "Comma-separated or newline-separated DocType names (e.g., Sales Invoice, Employee)",
+   "fieldname": "doctype_list",
+   "fieldtype": "Small Text",
+   "label": "DocType List"
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Only upload files >= this size (in KB) to S3; smaller files stay local.",
+   "fieldname": "min_file_size_kb",
+   "fieldtype": "Int",
+   "label": "Minimum File Size (KB)"
+  },
+  {
+   "description": "Comma-separated extensions (e.g., pdf, jpg, png, xlsx). Leave empty to allow all.",
+   "fieldname": "allowed_extensions",
+   "fieldtype": "Data",
+   "label": "Allowed Extensions"
+  },
+  {
+   "description": "Comma-separated extensions to keep local (e.g., ico, svg).",
+   "fieldname": "ignored_extensions",
+   "fieldtype": "Data",
+   "label": "Ignored Extensions"
+  },
+  {
+   "fieldname": "safety_retention_tab",
+   "fieldtype": "Tab Break",
+   "label": "Safety & Retention"
+  },
+  {
+   "default": "1",
+   "description": "If unchecked, deleting a File record in Frappe will keep the object in S3 as a backup.",
+   "fieldname": "delete_from_s3_on_delete",
+   "fieldtype": "Check",
+   "label": "Delete from S3 on Delete"
+  },
+  {
+   "default": "1",
+   "description": "If S3 upload fails, log the error and save the file locally instead of blocking the user.",
+   "fieldname": "fallback_to_local_on_error",
+   "fieldtype": "Check",
+   "label": "Fallback to Local on Error"
+  },
+  {
+   "default": "0",
+   "description": "When migrating local files to S3, delete the local copy from disk after a verified upload.",
+   "fieldname": "delete_local_after_migration",
+   "fieldtype": "Check",
+   "label": "Delete Local Copy After Migration"
+  },
+  {
+   "default": "0",
+   "description": "Automatically migrate any remaining local files (e.g. from fallback) to S3 every hour.",
+   "fieldname": "auto_migrate_local_files",
+   "fieldtype": "Check",
+   "label": "Scheduled Auto-Migration (Hourly)"
+  },
+  {
+   "fieldname": "column_break_security",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "None",
+   "description": "Server-side encryption applied to uploaded objects.",
+   "fieldname": "encryption_type",
+   "fieldtype": "Select",
+   "label": "Server-Side Encryption",
+   "options": "None\nAES256 (SSE-S3)\naws:kms (SSE-KMS)"
+  },
+  {
+   "depends_on": "eval:doc.encryption_type == 'aws:kms (SSE-KMS)'",
+   "description": "Optional KMS Key ID or ARN (leave blank for default AWS managed key).",
+   "fieldname": "kms_key_id",
+   "fieldtype": "Data",
+   "label": "KMS Key ID / ARN"
+  },
+  {
+   "default": "inline",
+   "description": "How private files are served via pre-signed URLs: preview inline in browser or force download.",
+   "fieldname": "private_file_disposition",
+   "fieldtype": "Select",
+   "label": "Private File Disposition",
+   "options": "inline\nattachment"
+  },
+  {
+   "default": "0",
+   "description": "Record an Activity Log entry whenever a user downloads a private S3 file.",
+   "fieldname": "enable_access_audit_log",
+   "fieldtype": "Check",
+   "label": "Log Private File Access"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-06 05:38:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe S3 Integration",
+ "name": "S3 Storage Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
